@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swish</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Swish">
+<meta name="claude:search" content="Монгол хэлтэй энгийн хийх ажлын жагсаалт (to-do list). Ажил нэмж, дуусгасныг тэмдэглэж, устгана.">
+<style>
+:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#14233b;--mute:#5b6b83;--line:#d5dfea;--blue:#1f5fd1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1826;--card:#182438;--ink:#e8eefb;--mute:#9aabc4;--line:#2b3a53;--blue:#6b9cff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1826;--card:#182438;--ink:#e8eefb;--mute:#9aabc4;--line:#2b3a53;--blue:#6b9cff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:2rem 1rem}
+h1{margin:0;font-size:2.2rem}
+p{color:var(--mute);margin:.25rem 0 1.25rem}
+form{display:flex;gap:.5rem}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.75rem 1rem;background:var(--blue);color:var(--card);font-weight:600}
+ul{list-style:none;padding:0;margin:1rem 0}
+li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+label{flex:1;display:flex;gap:.75rem;align-items:center;padding:.85rem 0;min-width:0;overflow-wrap:anywhere}
+input[type=checkbox]{width:1.4rem;height:1.4rem;flex:none;accent-color:var(--blue)}
+.done span{text-decoration:line-through;color:var(--mute)}
+.del{background:none;color:var(--mute);font-weight:400}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:dark;--bg:#0a0a0a;--card:#181818;--ink:#f5f2ef;--mute:#a39d98;--line:#2e2a27;--blue:#ff6a13}
+button{color:#0a0a0a}.del{color:var(--mute)}h1{color:var(--blue)}
+</style>
+</head>
+<body>
+<main>
+<h1>Swish</h1>
+<p id="count"></p>
+<form id="f"><input type="text" id="t" placeholder="Шинэ ажил бичих" aria-label="Шинэ ажил" autocomplete="off"><button>Нэмэх</button></form>
+<ul id="list"></ul>
+</main>
+<script>
+let items=[];
+try{const s=JSON.parse(localStorage.getItem('todos'));if(Array.isArray(s))items=s}catch(e){}
+function render(){
+  list.textContent='';
+  items.forEach((it,i)=>{
+    const li=document.createElement('li'),lb=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),d=document.createElement('button');
+    if(it.done)li.className='done';
+    c.type='checkbox';c.checked=it.done;c.onchange=()=>{it.done=c.checked;save()};
+    s.textContent=it.text;
+    d.className='del';d.textContent='Устгах';d.onclick=()=>{items.splice(i,1);save()};
+    lb.append(c,s);li.append(lb,d);list.append(li);
+  });
+  const n=items.filter(x=>!x.done).length;
+  count.textContent=!items.length?'Эхний ажлаа нэмээрэй.':n?n+' ажил үлдсэн':'Бүх ажил дууссан!';
+}
+function save(){try{localStorage.setItem('todos',JSON.stringify(items))}catch(e){}render()}
+f.onsubmit=e=>{e.preventDefault();const v=t.value.trim();if(v){items.push({text:v,done:false});t.value='';save()}};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
