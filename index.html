@@ -5,59 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swish</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3a22b8">
 <meta name="apple-mobile-web-app-title" content="Swish">
-<meta name="claude:search" content="Монгол хэлтэй энгийн хийх ажлын жагсаалт (to-do list). Ажил нэмж, дуусгасныг тэмдэглэж, устгана.">
 <style>
-:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#14233b;--mute:#5b6b83;--line:#d5dfea;--blue:#1f5fd1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1826;--card:#182438;--ink:#e8eefb;--mute:#9aabc4;--line:#2b3a53;--blue:#6b9cff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1826;--card:#182438;--ink:#e8eefb;--mute:#9aabc4;--line:#2b3a53;--blue:#6b9cff}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#eef2fb;--card:#fff;--ink:#14204a;--mute:#5d678a;--line:#d5dcf0;--acc:#3b4fe0;--flame:#ff7a1a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1530;--card:#1a2247;--ink:#edf0ff;--mute:#a5aed3;--line:#303a68;--acc:#8c9bff;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
-main{max-width:30rem;margin:auto;padding:2rem 1rem}
-h1{margin:0;font-size:2.2rem}
-p{color:var(--mute);margin:.25rem 0 1.25rem}
-form{display:flex;gap:.5rem}
-input[type=text]{flex:1;min-width:0;font:inherit;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.75rem 1rem;background:var(--blue);color:var(--card);font-weight:600}
-ul{list-style:none;padding:0;margin:1rem 0}
-li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
-label{flex:1;display:flex;gap:.75rem;align-items:center;padding:.85rem 0;min-width:0;overflow-wrap:anywhere}
-input[type=checkbox]{width:1.4rem;height:1.4rem;flex:none;accent-color:var(--blue)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:460px;margin:auto;padding:20px}
+h1{font-size:1.7rem;margin:0 0 16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.ava{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-weight:700;object-fit:cover}
+.big{width:104px;height:104px;font-size:2rem}
+.streak{text-align:center;padding:24px 0 28px}
+.streak b{display:block;font-size:6rem;line-height:1;color:var(--flame);font-weight:800}
+.mute{color:var(--mute)}
+.nav,.item{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;text-align:left}
+input[type=text],input[type=date],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 16px}
+.go{width:100%;background:var(--acc);color:var(--card);font-weight:700;border-radius:12px;padding:14px}
+.back{color:var(--acc);padding:0 0 12px}
+.item label{display:flex;gap:12px;align-items:center;flex:1;min-width:0;overflow-wrap:anywhere}
+.item input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
 .done span{text-decoration:line-through;color:var(--mute)}
-.del{background:none;color:var(--mute);font-weight:400}
-:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:dark;--bg:#0a0a0a;--card:#181818;--ink:#f5f2ef;--mute:#a39d98;--line:#2e2a27;--blue:#ff6a13}
-button{color:#0a0a0a}.del{color:var(--mute)}h1{color:var(--blue)}
+progress{width:100%;accent-color:var(--flame);margin-bottom:16px}
+.hero{background:linear-gradient(145deg,#4a2fd6,#8a2fb8 55%,#d8432f);color:#fff;border-radius:28px;padding:24px;margin-bottom:14px;text-align:center}
+.hero .fire{font-size:3rem;line-height:1}
+.hero b{display:block;font-size:5.5rem;line-height:1}
+.week{display:flex;justify-content:space-between;margin-top:20px}
+.week span{width:36px;height:36px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;font-size:.8rem}
+.week .ok{background:#ffd23f;color:#3a1b00;font-weight:800}
+.week .now{outline:2px solid #fff;outline-offset:2px}
+.today{padding:18px;border-radius:22px}
+.today small{display:block}
+.ring{width:66px;height:66px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(var(--flame) var(--p),var(--line) 0);font-size:.85rem;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles .nav{display:block;border-radius:22px;padding:18px}
+.tiles i{display:block;font-style:normal;font-size:2rem}
+.item{padding:0;cursor:pointer;position:relative}
+.item label{padding:18px 16px;cursor:pointer;align-self:stretch}
+.item button{padding:18px 16px}
+.item input{position:absolute;opacity:0;width:1px;height:1px}
+.item:focus-within{outline:3px solid var(--flame)}
+.item.done{opacity:.65}
+.brand{display:block;width:100%;height:auto;margin-bottom:12px}
+.ver{text-align:right;color:var(--mute);font-size:.8rem;position:fixed;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:44px}
 </style>
 </head>
 <body>
-<main>
-<h1>Swish</h1>
-<p id="count"></p>
-<form id="f"><input type="text" id="t" placeholder="Шинэ ажил бичих" aria-label="Шинэ ажил" autocomplete="off"><button>Нэмэх</button></form>
-<ul id="list"></ul>
-</main>
+<main id="app"></main>
 <script>
-let items=[];
-try{const s=JSON.parse(localStorage.getItem('todos'));if(Array.isArray(s))items=s}catch(e){}
-function render(){
-  list.textContent='';
-  items.forEach((it,i)=>{
-    const li=document.createElement('li'),lb=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),d=document.createElement('button');
-    if(it.done)li.className='done';
-    c.type='checkbox';c.checked=it.done;c.onchange=()=>{it.done=c.checked;save()};
-    s.textContent=it.text;
-    d.className='del';d.textContent='Устгах';d.onclick=()=>{items.splice(i,1);save()};
-    lb.append(c,s);li.append(lb,d);list.append(li);
-  });
-  const n=items.filter(x=>!x.done).length;
-  count.textContent=!items.length?'Эхний ажлаа нэмээрэй.':n?n+' ажил үлдсэн':'Бүх ажил дууссан!';
+const KEY='swish-v2', app=document.getElementById('app');
+let s={name:'',photo:'',dark:matchMedia('(prefers-color-scheme: dark)').matches,tasks:[]}, view='home';
+try{Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){note('Хадгалж чадсангүй')}}
+function note(t){const p=document.createElement('p');p.textContent=t;p.setAttribute('role','alert');app.prepend(p)}
+function day(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// Ажилтай өдөр бүрийг тухайн өдөрт нь бүгдийг дуусгавал тоолно
+function streak(){
+  const t=day();let n=0;
+  const dates=[...new Set(s.tasks.map(x=>x.date))].filter(d=>d<=t).sort().reverse();
+  for(const d of dates){
+    const ok=s.tasks.filter(x=>x.date===d).every(x=>x.done&&x.done<=d);
+    if(ok)n++;else if(d!==t)break;
+  }
+  return n;
 }
-function save(){try{localStorage.setItem('todos',JSON.stringify(items))}catch(e){}render()}
-f.onsubmit=e=>{e.preventDefault();const v=t.value.trim();if(v){items.push({text:v,done:false});t.value='';save()}};
+const ava=c=>s.photo?`<img class="ava ${c}" src="${esc(s.photo)}" alt="Профайл зураг">`:`<div class="ava ${c}">${esc((s.name||'S')[0].toUpperCase())}</div>`;
+const back='<button class="back" data-go="home">‹ Буцах</button>';
+// Өнөөдрийн ажил + өмнө нь дуусаагүй үлдсэн ажил
+const todays=()=>s.tasks.filter(x=>x.date===day()||(x.date<day()&&(!x.done||x.done===day())));
+const screens={
+home(){const l=todays(),d=l.filter(x=>x.done).length,p=l.length?Math.round(d/l.length*100):0,now=new Date(),mon=(now.getDay()+6)%7;
+const week=['Да','Мя','Лх','Пү','Ба','Бя','Ня'].map((n,i)=>{const x=new Date(now);x.setDate(now.getDate()-mon+i);const k=day(x),t=s.tasks.filter(q=>q.date===k),ok=t.length&&t.every(q=>q.done&&q.done<=k);return `<span class="${ok?'ok':''} ${i===mon?'now':''}">${ok?'✓':n}</span>`}).join('');
+return `
+<svg class="brand" viewBox="0 0 320 130" role="img" aria-label="Swish">
+<text x="8" y="90" font-size="68" font-weight="900" font-style="italic" fill="currentColor" textLength="190" lengthAdjust="spacingAndGlyphs">Swish</text>
+<path d="M14 108 Q105 128 200 100" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke="currentColor" stroke-width="2" opacity=".6"><path d="M230 62l14 52h32l14-52M230 62l32 52 28-52M245 62l31 52M275 62l-31 52M237 88h46"/></g>
+<circle cx="260" cy="42" r="27" fill="#ff7a1a"/>
+<path d="M233 42h54M260 15v54M241 23q17 19 0 38M279 23q-17 19 0 38" fill="none" stroke="#5a2400" stroke-width="2"/>
+<path d="M224 62h72" stroke="#e5432f" stroke-width="6" stroke-linecap="round"/></svg>
+<div class="head">${ava('')}<div><div class="mute">Сайн уу,</div><strong>${esc(s.name||'найз аа')}</strong></div></div>
+<div class="hero"><div class="fire">🔥</div><b>${streak()}</b>өдөр дараалан<div class="week">${week}</div></div>
+<button class="nav today" data-go="today"><span><strong>Өнөөдөр</strong><small class="mute">${l.length?d+'/'+l.length+' ажил дууссан':'Ажил алга'}</small></span><span class="ring" style="--p:${p}%">${p}%</span></button>
+<div class="tiles"><button class="nav" data-go="add"><i>📝</i><strong>Шинэ төсөл</strong></button><button class="nav" data-go="profile"><i>👤</i><strong>Профайл</strong></button></div><div class="ver">v1.0</div>`},
+today(){const l=todays(),d=l.filter(x=>x.done).length;return back+`<h1>Өнөөдөр</h1>`+(l.length?`<progress max="${l.length}" value="${d}"></progress>`+l.map(x=>`
+<div class="item ${x.done?'done':''}"><label><input type="checkbox" data-id="${x.id}" ${x.done?'checked':''}><span>${esc(x.text)}</span></label><button data-del="${x.id}" aria-label="Устгах">✕</button></div>`).join(''):`<p class="mute">Өнөөдөр ажил алга.</p><button class="go" data-go="add">Ажил нэмэх</button>`)},
+add(){return back+`<h1>Шинэ төсөл</h1><form id="f">
+<label>Хийх ажлууд (мөр бүрд нэг)<textarea name="list" rows="5" required></textarea></label>
+<label>Хийх өдөр<input type="date" name="date" value="${day()}" min="${day()}" required></label>
+<button class="go">Ажил нэмэх</button></form>`},
+profile(){return back+`<h1>Профайл</h1><p>${ava('big')}</p>
+<label>Зураг солих<input type="file" id="pic" accept="image/*" style="display:block;margin:4px 0 16px;max-width:100%"></label>
+<label>Хэрэглэгчийн нэр<input type="text" id="name" maxlength="30" value="${esc(s.name)}"></label>
+<button class="nav" id="theme"><strong>${s.dark?'☀️ Light горим':'🌙 Dark горим'}</strong><span>Солих</span></button>`}
+};
+function render(){document.documentElement.dataset.theme=s.dark?'dark':'light';app.innerHTML=screens[view]()}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){view=b.dataset.go;render()}
+  else if(b.dataset.del){s.tasks=s.tasks.filter(x=>x.id!==b.dataset.del);render();save()}
+  else if(b.id==='theme'){s.dark=!s.dark;render();save()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='name'){s.name=e.target.value.trim();save()}});
+app.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.id){s.tasks.find(x=>x.id===el.dataset.id).done=el.checked?day():'';render();save()}
+  if(el.id==='pic'&&el.files[0]){
+    const img=new Image(),url=URL.createObjectURL(el.files[0]);
+    img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;
+      const m=Math.min(img.width,img.height);
+      c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);
+      s.photo=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);render();save()};
+    img.onerror=()=>note('Энэ зургийг уншиж чадсангүй. Өөр зураг сонгоно уу.');
+    img.src=url;
+  }
+});
+app.addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const lines=f.get('list').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return note('Дор хаяж нэг ажил бичнэ үү.');
+  lines.forEach((text,i)=>s.tasks.push({id:Date.now()+'-'+i,text,date:f.get('date'),done:''}));
+  view=f.get('date')===day()?'today':'home';render();save();
+});
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
